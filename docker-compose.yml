@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: goodtrip-postgres
+    environment:
+      POSTGRES_DB: goodtrip
+      POSTGRES_USER: goodtrip
+      POSTGRES_PASSWORD: goodtrip
+    ports:
+      - "5432:5432"
+    volumes:
+      - goodtrip_pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: goodtrip-app
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/goodtrip
+      SPRING_DATASOURCE_USERNAME: goodtrip
+      SPRING_DATASOURCE_PASSWORD: goodtrip
+      JWT_SECRET: goodtrip-change-me-goodtrip-change-me-32b
+      JWT_ISSUER: goodtrip
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-deepseek/DeepSeek-R1}
+      AI_BASE_URL: ${AI_BASE_URL:-https://models.github.ai/inference}
+    ports:
+      - "8080:8080"
+
+volumes:
+  goodtrip_pgdata:

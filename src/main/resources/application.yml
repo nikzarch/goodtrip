@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: goodtrip
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/goodtrip}
+    username: ${SPRING_DATASOURCE_USERNAME:goodtrip}
+    password: ${SPRING_DATASOURCE_PASSWORD:goodtrip}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+goodtrip:
+  ai:
+    base-url: ${AI_BASE_URL:https://models.github.ai/inference}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:openai/gpt-4.1}
+    temperature: ${AI_TEMPERATURE:0.2}
+    max-tokens: ${AI_MAX_TOKENS:1800}
+    timeout: ${AI_TIMEOUT:30s}
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET:goodtrip-change-me-goodtrip-change-me-32b}
+      issuer: ${JWT_ISSUER:goodtrip}
+      access-ttl: ${JWT_ACCESS_TTL:PT15M}
+      refresh-ttl: ${JWT_REFRESH_TTL:P30D}
